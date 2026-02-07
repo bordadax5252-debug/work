@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question for Siddhie ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #764ba2;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .message {
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+
+        .question {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 40px;
+            font-weight: bold;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.3em;
+            cursor: pointer;
+            padding: 15px 30px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            background-color: #f0f0f0;
+        }
+
+        .option input[type="checkbox"] {
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+        }
+
+        .hearts {
+            font-size: 2em;
+            margin-top: 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .celebration {
+            display: none;
+            margin-top: 30px;
+            font-size: 1.5em;
+            color: #764ba2;
+            font-weight: bold;
+            animation: bounce 0.5s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💕 For Siddhie 💕</h1>
+        
+        <div class="message">
+            From the moment I met you, my life has been filled with joy, laughter, and endless happiness. 
+            You make every day brighter, and I can't imagine my life without you in it.
+            <br><br>
+            Your smile lights up my world, your laugh is my favorite sound, and being with you feels like home.
+        </div>
+
+        <div class="question">
+            Will you be mine forever? ❤️
+        </div>
+
+        <div class="options">
+            <label class="option" id="yesOption">
+                <input type="checkbox" id="yesCheckbox">
+                <span>Yes! 💖</span>
+            </label>
+            
+            <label class="option" id="noOption">
+                <input type="checkbox" id="noCheckbox">
+                <span>No</span>
+            </label>
+        </div>
+
+        <div class="hearts">❤️ 💕 💖 💗 💝</div>
+
+        <div class="celebration" id="celebration">
+            🎉 I knew you'd say yes! You've made me the happiest person alive! 🎉
+        </div>
+    </div>
+
+    <script>
+        const yesCheckbox = document.getElementById('yesCheckbox');
+        const noCheckbox = document.getElementById('noCheckbox');
+        const celebration = document.getElementById('celebration');
+
+        // When Yes is checked
+        yesCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                noCheckbox.checked = false;
+                celebration.classList.add('show');
+                // Add confetti effect
+                createConfetti();
+            } else {
+                celebration.classList.remove('show');
+            }
+        });
+
+        // When No is attempted to be checked
+        noCheckbox.addEventListener('change', function() {
+            if (this.checked) {
+                // Immediately uncheck No and check Yes instead
+                this.checked = false;
+                yesCheckbox.checked = true;
+                celebration.classList.add('show');
+                createConfetti();
+                
+                // Show a playful message
+                alert("Oops! The 'No' option seems to be broken... It only accepts 'Yes'! 😊💕");
+            }
+        });
+
+        // Prevent clicking No directly
+        noCheckbox.addEventListener('click', function(e) {
+            setTimeout(() => {
+                this.checked = false;
+                yesCheckbox.checked = true;
+                celebration.classList.add('show');
+                createConfetti();
+            }, 10);
+        });
+
+        // Simple confetti effect
+        function createConfetti() {
+            const colors = ['#ff0000', '#ff69b4', '#ff1493', '#ffc0cb'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-10px';
+                confetti.style.borderRadius = '50%';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.zIndex = '9999';
+                document.body.appendChild(confetti);
+
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: 3000 + Math.random() * 2000,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+                });
+
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+    </script>
+</body>
+</html>
